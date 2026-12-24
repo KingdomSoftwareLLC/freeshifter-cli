@@ -23,6 +23,8 @@ fs help
 
 The package installs only `fs`. Choose either the in-app installer or npm.
 
+For agent setup, see [AGENTS.md](https://github.com/KingdomSoftwareLLC/freeshifter-cli/blob/main/AGENTS.md).
+
 ## Commands
 
 | Command | What happens |
