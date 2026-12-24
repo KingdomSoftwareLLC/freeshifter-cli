@@ -3,8 +3,13 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { bin } from "./package.json";
 
-const launcher = join(import.meta.dir, "bin", "freeshifter");
+const launcher = join(import.meta.dir, bin.fs);
+
+test("installs only fs", () => {
+  expect(bin).toEqual({ fs: "bin/fs" });
+});
 
 function run(bundle: string, args: string[], input = "") {
   return spawnSync(launcher, args, {
