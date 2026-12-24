@@ -1,0 +1,6 @@
+.DS_Store
+.npmrc
+.env*
+*.tgz
+*.log
+node_modules/

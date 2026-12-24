@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+app=${FREESHIFTER_APP:-/Applications/Freeshifter.app}
+if [ -z "${FREESHIFTER_APP:-}" ] && [ ! -d "$app" ] && [ -n "${HOME:-}" ]; then
+    app="$HOME/Applications/Freeshifter.app"
+fi
+
+case "$app" in
+    /*) ;;
+    *) echo "FREESHIFTER_APP must be the absolute path to Freeshifter.app." >&2; exit 64 ;;
+esac
+
+executable="$app/Contents/MacOS/Freeshifter"
+if [ ! -f "$executable" ] || [ ! -x "$executable" ]; then
+    echo "Cannot run Freeshifter for Mac. Install it in /Applications or set FREESHIFTER_APP to its full .app path." >&2
+    echo "Check availability at https://freeshifter.com/#download" >&2
+    exit 127
+fi
+
+exec "$executable" --cli "$@"

@@ -1,0 +1,25 @@
+{
+  "name": "@freeshifter/cli",
+  "version": "0.1.0",
+  "description": "Run the built-in Freeshifter for Mac CLI from your terminal or an MCP client.",
+  "license": "MIT",
+  "homepage": "https://freeshifter.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KingdomSoftwareLLC/freeshifter-cli.git"
+  },
+  "bugs": "https://github.com/KingdomSoftwareLLC/freeshifter-cli/issues",
+  "keywords": ["freeshifter", "cli", "macos", "3d-printing", "mcp"],
+  "os": ["darwin"],
+  "bin": {
+    "freeshifter": "bin/freeshifter"
+  },
+  "files": ["bin/freeshifter"],
+  "scripts": {
+    "test": "bun test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
